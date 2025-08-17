@@ -1,0 +1,93 @@
+/* ===== Variables & base ===== */
+:root{
+  --primary:#22c55e;
+  --primary-600:#16a34a;
+  --text:#0f172a;
+  --muted:#475569;
+  --bg:#fff;
+  --bg-soft:#f8fafc;
+  --radius:14px;
+  --shadow:0 8px 22px rgba(2,6,23,.08);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;color:var(--text);background:var(--bg);line-height:1.6}
+
+
+
+/* ===== Header / Navbar ===== */
+.header_section{
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(6px);
+  box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+.custom_nav-container .navbar-brand span{color:var(--primary)}
+/* Bootstrap toggler icon needs this class to show the bars */
+.navbar-toggler{border:none}
+.navbar-toggler:focus{box-shadow:none}
+.navbar-toggler .navbar-toggler-icon{filter:contrast(.7)}
+/* Remove bullets & adjust spacing */
+.navbar-nav{list-style:none; margin:0; padding:0}
+.navbar-nav .nav-link{
+  color:var(--text);
+  font-weight:500;
+  padding:10px 14px;
+}
+.navbar-nav .nav-link:hover{color:var(--primary)}
+@media (min-width:992px){
+  .custom_nav-container{min-height:64px}
+}
+
+/* ===== About Section ===== */
+.layout_padding{padding:72px 0}
+@media (max-width:991.98px){.layout_padding{padding:52px 0}}
+.about_section .img-box{
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.about_section .img-box img{width:100%;display:block;transition:transform .6s ease}
+.about_section .img-box:hover img{transform:scale(1.05)}
+.about_section .detail-box{
+  background:var(--bg-soft);
+  border-radius:var(--radius);
+  padding:26px;
+  box-shadow:var(--shadow);
+  border:1px solid rgba(15,23,42,.06);
+  margin-top:20px;
+}
+.heading_container h2{
+  font-weight:800; font-size:clamp(1.6rem,1.1rem + 1.5vw,2.2rem); margin:0 0 12px;
+}
+.heading_container h2::after{
+  content:""; display:block; width:64px; height:3px; margin-top:10px;
+  background:linear-gradient(90deg,var(--primary),transparent); border-radius:999px;
+}
+.about_section .detail-box p{color:var(--muted); margin-bottom:18px}
+.about_section .detail-box a{
+  display:inline-flex; align-items:center; justify-content:center;
+  height:44px; padding:0 18px; border-radius:12px;
+  background:var(--primary); color:#fff; font-weight:600;
+  box-shadow:0 8px 16px rgba(34,197,94,.25);
+  border:1px solid rgba(0,0,0,.04);
+  transition:transform .08s ease, box-shadow .2s ease, background .2s ease;
+}
+.about_section .detail-box a:hover{background:var(--primary-600); transform:translateY(-1px)}
+
+/* ===== Footer ===== */
+.footer_section{
+  background:#0f172a; color:#fff; padding:48px 0 20px; margin-top:40px;
+}
+.footer_section h4{color:var(--primary); font-weight:700; margin-bottom:12px}
+.footer_contact a, .footer_contact span{display:block; color:#fff; margin-bottom:10px}
+.footer_contact i{color:var(--primary); margin-right:8px}
+.footer_detail .footer-logo{color:var(--primary); font-weight:800}
+.footer_detail p{color:#cbd5e1; margin:14px 0}
+.footer_social a{color:#fff; margin-right:10px; font-size:1.1rem}
+.footer_social a:hover{color:var(--primary)}
+.footer-info{color:#cbd5e1; text-align:center; margin-top:28px}
+.footer-info a{color:var(--primary)}
+
+@media (max-width:767.98px){
+  .footer_section{text-align:center}
+}
