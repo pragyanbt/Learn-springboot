@@ -2,7 +2,6 @@ package org.guide42.SpringStarter.services;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.guide42.SpringStarter.models.Post;
 import org.guide42.SpringStarter.repositories.PostRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,11 +24,11 @@ public class PostService {
         postRepository.delete(post);
         
     }
-    public Post save(Post post) {
-        if(post.getId() == null) {
-            post.setCreatedAt(java.time.LocalDateTime.now());
+    public Post save(Post post01) {
+        if(post01.getId() == null) {
+            post01.setCreatedAt(java.time.LocalDateTime.now());
         }
-        return postRepository.save(post);
+        return postRepository.save(post01);
     }
 
     
