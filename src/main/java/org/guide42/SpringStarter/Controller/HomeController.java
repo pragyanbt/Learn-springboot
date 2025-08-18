@@ -1,24 +1,26 @@
 package org.guide42.SpringStarter.Controller;
 
+import java.util.List;
+
+import org.guide42.SpringStarter.models.Post;
+import org.guide42.SpringStarter.services.PostService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
-
-import ch.qos.logback.core.model.Model;
+import org.springframework.ui.Model;
 
 @Controller
 public class HomeController {
-    @GetMapping("/home")
-    public String home(Model model){
+
+    @Autowired
+    private PostService postService;
+
+    @GetMapping("/")
+    public String home(Model model) {
+        List<Post> posts = postService.getAll();
+        model.addAttribute("posts" , posts);
+
         return "home";
     }
-    @GetMapping("/about")
-    public String about(Model model){
-        return "About";
-    }
 
-    @GetMapping("/book")
-    public String book(Model model){
-        return "book";
-    }
-    
 }
